@@ -12,25 +12,31 @@
 
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Platform')" class="grid">
+                    </flux:sidebar.group>
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
+                     <flux:sidebar.group :heading="__('Team')" class="grid">
+                    <flux:sidebar.item icon="users" :href="route('books.index')" :current="request()->routeIs('books.*')" wire:navigate>
+                        Suhaib
+                    </flux:sidebar.item>
+                      <flux:sidebar.item icon="user" href="#" wire:navigate>
+                        Ayub
+                    </flux:sidebar.item>
+                     <flux:sidebar.item icon="user" href="#" wire:navigate>
+                        Haikal
+                    </flux:sidebar.item>
+                    </flux:sidebar.group>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
             <flux:spacer />
 
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
+           
 
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
-
+            @auth
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
+                @endauth
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
@@ -38,6 +44,8 @@
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />
+
+            @auth
 
             <flux:dropdown position="top" align="end">
                 <flux:profile
@@ -86,6 +94,7 @@
                     </form>
                 </flux:menu>
             </flux:dropdown>
+            @endauth
         </flux:header>
 
         {{ $slot }}
